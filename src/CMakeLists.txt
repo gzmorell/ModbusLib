@@ -126,8 +126,9 @@ if (MB_QT_ENABLED)
     set(CMAKE_AUTOUIC ON)
     set(CMAKE_AUTOMOC ON)
     set(CMAKE_AUTORCC ON)
-    find_package(QT NAMES Qt5 REQUIRED COMPONENTS Core)
+    find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Core)
     find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core)
+    message("STATUS: Using QT${QT_VERSION_MAJOR}!")
 
     set(MB_PUBLIC_HEADERS ${MB_PUBLIC_HEADERS}
         ModbusQt.h         
@@ -291,7 +292,7 @@ if (WIN32)
 endif()
 
 if (MB_QT_ENABLED)
-    message(STATUS "MB: Try to link QT library: Qt5::Core")
+    message(STATUS "MB: Try to link QT library: Qt${QT_VERSION_MAJOR}::Core")
     target_link_libraries(${MB_LIBRARY_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Core)
 endif()
 
